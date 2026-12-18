@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>UI 自愈演示（v2 改版：所有 id / 属性 / 文案均已变更）</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; background: #eef1f7; margin: 0; padding: 60px; }
+    .login-wrap.new-theme { width: 340px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; }
+    .login-form .field { margin-bottom: 16px; }
+    .label { display: block; font-size: 12px; color: #667; margin-bottom: 6px; }
+    .form-input { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #dde; border-radius: 6px; }
+    .actions { margin-top: 20px; }
+    .btn.btn-primary { width: 100%; padding: 11px; border: 0; border-radius: 22px; background: #18a058; color: #fff; font-size: 14px; cursor: pointer; }
+    .toast-box { min-height: 20px; padding: 6px 0; font-size: 13px; color: #18a058; }
+  </style>
+</head>
+<body>
+<div class="login-wrap new-theme">
+  <h2 class="title">UI 自愈演示（改版）</h2>
+  <form id="frm" class="login-form">
+    <div class="field">
+      <span class="label">账号</span>
+      <input id="userInput" name="loginName" type="text" class="form-input"
+             placeholder="请输入账号" aria-label="账号">
+    </div>
+    <div class="field">
+      <span class="label">登录密码</span>
+      <input id="pwdInput" name="loginPass" type="password" class="form-input"
+             placeholder="请输入登录密码" aria-label="登录密码">
+    </div>
+    <div class="actions">
+      <button id="loginBtn" type="submit" class="btn btn-primary">立即登录</button>
+    </div>
+  </form>
+  <div class="extra">
+    <button id="checkoutBtn" type="button" class="qx-btn">去结算</button>
+  </div>
+  <div id="hiddenPane" class="pane" style="display:none">隐藏区域</div>
+  <div id="loginToast" class="toast-box"></div>
+  <a class="link-help" data-role="help" href="#">忘记密码?</a>
+</div>
+<script>
+  document.getElementById('frm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var user = document.getElementById('userInput').value.trim();
+    var pwd = document.getElementById('pwdInput').value;
+    var toast = document.getElementById('loginToast');
+    if (user === 'admin' && pwd === '123456') {
+      toast.textContent = '登录成功，欢迎 ' + user;
+    } else {
+      toast.textContent = '账号或密码错误';
+    }
+  });
+</script>
+</body>
+</html>

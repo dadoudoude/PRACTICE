@@ -1,0 +1,39 @@
+# 百度首页 —— 由 Playwright codegen 录制脚本整理而来
+#
+# 录制脚本使用的定位（#kw / role=button 百度一下）保留为主策略；
+# 百度当前首页已改版为「超级输入框」，旧输入框 #kw 仍在 DOM 中但不可见，
+# 可见的输入框是 #chat-textarea、提交按钮是 #chat-submit-button，故补充为备选策略。
+# 说明：主策略失败时框架按顺序回退，并在 healing_report 中记录修复层级。
+
+baidu.search_input:
+  description: 百度首页搜索输入框
+  tag: textarea
+  expected_text: 百度一下
+  hints: [kw, wd, 搜索, search, 输入框]
+  strategies:
+    - { by: css, value: "#kw" }
+    - { by: css, value: "#chat-textarea" }
+    - { by: css, value: "textarea.chat-input-textarea" }
+    - { by: css, value: "input[name='wd']" }
+
+baidu.search_button:
+  description: 百度首页搜索提交按钮
+  tag: button
+  expected_text: 百度一下
+  hints: [su, submit, 搜索]
+  strategies:
+    - { by: role, value: button, name: 百度一下 }
+    - { by: css, value: "#chat-submit-button" }
+    - { by: css, value: "#su" }
+    - { by: css, value: "input[type='submit'][value='百度一下']" }
+    - { by: text, value: 百度一下 }
+
+# 录制脚本中的 page.locator("span").nth(1) 是纯索引定位，没有语义信息。
+# 无法从页面上确认这个「第二个 span」到底对应哪个业务元素
+# （正常搜索结果页里可能是热榜/翻页等区块，headless 环境落到百度安全验证页时是「刷新」图标外层 span），
+# 因此这里不做语义命名、也不配 expected_text / hints，只原样保留索引行为，供代码中显式标注。
+baidu.recorded_span_index_1:
+  description: 录制脚本索引定位的第二个 span（目标语义未确认）
+  tag: span
+  strategies:
+    - { by: css, value: "span >> nth=1" }

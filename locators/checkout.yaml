@@ -1,0 +1,17 @@
+# 大模型兜底演示元素：这些元素在 v2 页面上连相似度都无法命中，只有大模型层能救
+
+checkout.submit:
+  description: 订单提交按钮
+  tag: button
+  expected_text: 提交订单
+  hints: [order, 确认]
+  strategies:
+    - { by: css, value: "#submitOrder" }
+    - { by: testid, value: submit-order }
+
+checkout.hidden:
+  description: 优惠券入口
+  tag: div
+  expected_text: 优惠券
+  strategies:
+    - { by: css, value: "#couponEntry" }

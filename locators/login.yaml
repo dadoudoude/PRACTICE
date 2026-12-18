@@ -1,0 +1,51 @@
+# 元素定位器仓库：每条元素可配置「主策略 + 多条备选策略」
+# by 支持: css / xpath / testid / role / text / placeholder / label / alt / title
+# 顺序即优先级；全部失败后会进入相似度自愈（expected_text + hints + 策略值作为语义关键词）
+
+login.username:
+  description: 登录用户名输入框
+  tag: input
+  expected_text: 用户名
+  hints: [user, 账号, loginName]
+  strategies:
+    - { by: testid, value: username }
+    - { by: css, value: "#username" }
+    - { by: css, value: "input[name='username']" }
+    - { by: label, value: 用户名 }
+    - { by: xpath, value: "//form//input[@type='text' or @type='email']" }
+
+login.password:
+  description: 登录密码输入框
+  tag: input
+  expected_text: 密码
+  hints: [pwd, loginPass]
+  strategies:
+    - { by: testid, value: password }
+    - { by: css, value: "#password" }
+    - { by: css, value: "input[type='password']" }
+
+login.submit:
+  description: 登录提交按钮
+  tag: button
+  expected_text: 登录
+  hints: [submit, 登 录]
+  strategies:
+    - { by: testid, value: submit }
+    - { by: css, value: "#submitBtn" }
+    - { by: text, value: "登 录" }
+
+login.result:
+  description: 登录结果提示
+  tag: div
+  expected_text: 登录成功
+  hints: [result, msg, toast, 提示, 错误]
+  strategies:
+    - { by: css, value: "#result" }
+    - { by: css, value: ".msg" }
+
+login.forgot:
+  description: 忘记密码链接（无任何配置策略，完全依赖相似度自愈）
+  tag: a
+  expected_text: 忘记密码
+  hints: [forgot, help, link]
+  strategies: []
